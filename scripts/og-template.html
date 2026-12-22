@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SpacePost OG image</title>
+    <style>
+      @font-face {
+        font-family: 'DM Sans';
+        font-weight: 100 1000;
+        src: url('../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2-variations');
+      }
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: italic;
+        font-weight: 400;
+        src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        background: #f6f4ef;
+        color: #0c1a2e;
+        font-family: 'DM Sans', sans-serif;
+      }
+
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(19, 34, 56, 0.15) 1.2px, transparent 1.3px);
+        background-size: 26px 26px;
+        -webkit-mask-image: radial-gradient(ellipse 72% 78% at 46% 44%, transparent 20%, #000 92%);
+        mask-image: radial-gradient(ellipse 72% 78% at 46% 44%, transparent 20%, #000 92%);
+      }
+
+      .orb-a {
+        position: absolute;
+        top: -270px;
+        left: -170px;
+        width: 650px;
+        height: 650px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(10, 102, 194, 0.25) 0%, rgba(10, 102, 194, 0.06) 45%, transparent 70%);
+      }
+
+      .orb-b {
+        position: absolute;
+        right: -230px;
+        bottom: -340px;
+        width: 720px;
+        height: 720px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(201, 243, 107, 0.48) 0%, rgba(201, 243, 107, 0.1) 46%, transparent 70%);
+      }
+
+      .brand {
+        position: absolute;
+        top: 42px;
+        left: 58px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 28px;
+        font-weight: 780;
+        letter-spacing: -0.045em;
+      }
+
+      .brand span span { color: #0a66c2; }
+
+      .url {
+        position: absolute;
+        top: 48px;
+        right: 58px;
+        padding: 10px 16px;
+        border: 1px solid rgba(19, 34, 56, 0.12);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.65);
+        color: #42556c;
+        font-size: 16px;
+        font-weight: 620;
+        letter-spacing: 0.01em;
+      }
+
+      .copy {
+        position: absolute;
+        top: 144px;
+        left: 58px;
+        width: 640px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border: 1px solid rgba(10, 102, 194, 0.18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        color: #004182;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        box-shadow: 0 6px 18px -10px rgba(10, 102, 194, 0.32);
+      }
+
+      h1 {
+        margin: 24px 0 18px;
+        font-size: 86px;
+        font-weight: 790;
+        letter-spacing: -0.066em;
+        line-height: 0.92;
+      }
+
+      h1 em {
+        display: block;
+        margin-top: 4px;
+        color: #0a66c2;
+        font-family: 'Instrument Serif', serif;
+        font-size: 1.16em;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.03em;
+        line-height: 0.78;
+        padding-left: 4px;
+      }
+
+      .lede {
+        max-width: 545px;
+        margin: 26px 0 0;
+        color: #4d5c70;
+        font-size: 20px;
+        font-weight: 470;
+        line-height: 1.5;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 28px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 14px;
+        border: 1px solid rgba(19, 34, 56, 0.1);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.72);
+        color: #2c3e55;
+        font-size: 14.5px;
+        font-weight: 640;
+      }
+
+      .chip i {
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #0a66c2;
+      }
+
+      .chip:nth-child(2) i { background: #7eb012; }
+      .chip:nth-child(3) i { background: #f0794d; }
+
+      .preview-wrap {
+        position: absolute;
+        top: 118px;
+        right: 48px;
+        width: 436px;
+        transform: rotate(1.6deg);
+      }
+
+      .preview-shadow {
+        position: absolute;
+        inset: 24px -10px -22px 10px;
+        border-radius: 26px;
+        background: rgba(16, 39, 74, 0.2);
+        filter: blur(28px);
+      }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #dce6f1;
+        border-radius: 24px;
+        background: #fff;
+        box-shadow: 0 26px 60px -28px rgba(16, 39, 74, 0.42);
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 22px 15px;
+        border-bottom: 1px solid #edf2f7;
+      }
+
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1677d2, #004182);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 720;
+      }
+
+      .name {
+        font-size: 16px;
+        font-weight: 720;
+        line-height: 1.2;
+      }
+
+      .sub {
+        margin-top: 3px;
+        color: #7d8998;
+        font-size: 13px;
+      }
+
+      .in {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        margin-left: auto;
+        border-radius: 9px;
+        background: #e8f2fc;
+        color: #0a66c2;
+      }
+
+      .post {
+        padding: 20px 22px 22px;
+        color: #1d2939;
+        font-size: 16.2px;
+        font-weight: 460;
+        line-height: 1.52;
+      }
+
+      .post p { margin: 0 0 15px; }
+      .post p:last-child { margin-bottom: 0; }
+      .post .bold { font-weight: 760; }
+      .post .bullets { margin-bottom: 15px; }
+      .post .bullets div { margin-top: 2px; }
+
+      .badge {
+        position: absolute;
+        right: 34px;
+        bottom: -30px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 17px;
+        border: 1px solid rgba(10, 102, 194, 0.16);
+        border-radius: 999px;
+        background: #fff;
+        color: #004182;
+        font-size: 14px;
+        font-weight: 720;
+        box-shadow: 0 18px 34px -20px rgba(16, 45, 88, 0.5);
+        transform: rotate(-1.6deg);
+      }
+
+      .badge svg { color: #0a66c2; }
+
+      .badge b { color: #2f7d48; }
+
+      .spark {
+        position: absolute;
+        top: 102px;
+        right: 502px;
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 15px;
+        background: #0c1a2e;
+        color: #c9f36b;
+        box-shadow: 0 16px 30px -18px rgba(12, 26, 46, 0.65);
+        transform: rotate(-8deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dots"></div>
+    <div class="orb-a"></div>
+    <div class="orb-b"></div>
+
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="10" fill="url(#g)"/>
+        <rect x="9" y="9.5" width="18" height="3.2" rx="1.6" fill="white"/>
+        <rect x="9" y="16.1" width="12.5" height="3.2" rx="1.6" fill="white" fill-opacity="0.92"/>
+        <rect x="9" y="22.7" width="18" height="3.2" rx="1.6" fill="#C9F36B"/>
+        <defs>
+          <linearGradient id="g" x1="2" y1="0" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1677D2"/>
+            <stop offset="1" stop-color="#004182"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>Space<span>Post</span></span>
+    </div>
+    <div class="url">spacepost.vercel.app</div>
+
+    <div class="copy">
+      <div class="eyebrow">Free LinkedIn post formatter</div>
+      <h1>Make your post <em>breathe.</em></h1>
+      <p class="lede">LinkedIn collapses the blank lines you paste. SpacePost locks them in place and turns Markdown into copy-ready text.</p>
+      <div class="chips">
+        <span class="chip"><i></i> Protects spacing</span>
+        <span class="chip"><i></i> Converts Markdown</span>
+        <span class="chip"><i></i> Copy once, post anywhere</span>
+      </div>
+    </div>
+
+    <div class="spark">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3-1.9 5.1a2 2 0 0 1-1.2 1.2L3.8 11.2a.5.5 0 0 0 0 .94l5.1 1.9a2 2 0 0 1 1.2 1.2l1.9 5.1a.5.5 0 0 0 .94 0l1.9-5.1a2 2 0 0 1 1.2-1.2l5.1-1.9a.5.5 0 0 0 0-.94l-5.1-1.9a2 2 0 0 1-1.2-1.2L12.9 3a.5.5 0 0 0-.9 0Z"/>
+      </svg>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="preview-shadow"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="avatar">You</div>
+          <div>
+            <div class="name">Your Name</div>
+            <div class="sub">Your headline · Just now</div>
+          </div>
+          <div class="in">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.1 20.45H3.54V9H7.1v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z"/></svg>
+          </div>
+        </div>
+        <div class="post">
+          <p>Most LinkedIn posts don’t fail because the idea is bad.</p>
+          <p>They fail because they arrive as a <span class="bold">wall of text</span>.</p>
+          <p>SpacePost fixes that in one step:</p>
+          <div class="bullets">
+            <div>• Paste your draft</div>
+            <div>• We lock the blank lines</div>
+            <div>• Copy once and publish</div>
+          </div>
+          <p>No more wall-of-text posts.</p>
+        </div>
+      </div>
+      <div class="badge">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        6 blank lines locked <b>·</b> Fits the limit
+      </div>
+    </div>
+  </body>
+</html>

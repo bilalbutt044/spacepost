@@ -1,0 +1,17 @@
+{
+  "name": "SpacePost — LinkedIn Post Formatter",
+  "short_name": "SpacePost",
+  "description": "Paste a draft or Markdown and get a copy-ready LinkedIn post that keeps its spacing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0a66c2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

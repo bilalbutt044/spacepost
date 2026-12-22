@@ -1,0 +1,38 @@
+{
+  "name": "spacepost",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny browser-only tool that turns pasted drafts and Markdown into copy-ready LinkedIn posts that keep their spacing.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "linkedin",
+    "formatter",
+    "markdown",
+    "copywriting",
+    "react",
+    "vite"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
+  }
+}
