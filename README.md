@@ -2,6 +2,8 @@
 
 **A paste-to-LinkedIn formatter that keeps your spacing.**
 
+**Live app:** [spacepost.vercel.app](https://spacepost.vercel.app)
+
 LinkedIn's editor — especially on mobile — collapses blank lines when you paste a post. SpacePost fixes that by putting an invisible non-breaking space (`U+00A0`) on every blank line, so LinkedIn treats the gap as real content. It also cleans up Markdown into text that looks good in a LinkedIn post.
 
 ![SpacePost preview](public/og-image.png)
